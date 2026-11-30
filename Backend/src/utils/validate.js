@@ -50,7 +50,7 @@ const validateRating = (rating) => {
 };
 
 // Runs many checks at once and collects all errors in one object
-// Example result: { name: "Name must be at least 20 characters" }
+
 const collectErrors = (checks) => {
   const errors = {};
   for (const field in checks) {
