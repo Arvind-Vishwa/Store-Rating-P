@@ -1,9 +1,11 @@
-#  StoreRate – Store Rating Web App
+# ⭐ StoreRate – Store Rating Web App
 
 A full-stack web app where users can **rate stores from 1 to 5**.
 There is **one login page for everyone**, and what you see after login depends on your **role**.
 
 > Built with **React + Express.js + MySQL**
+
+---
 
 ## 🎥 Demo Video
 
@@ -15,15 +17,18 @@ There is **one login page for everyone**, and what you see after login depends o
 
 ## 📸 Screenshots
 
-### Login & Signup
+### Login
+
 <p align="center">
-  <img src="screenShot/login.png" alt="Login page" width="45%" />
+  <img src="screenShot/login.png" alt="Login page" width="60%" />
 </p>
 
 ### Admin
+
 <p align="center">
   <img src="screenShot/admin_dashboard.png" alt="Admin dashboard" width="90%" />
 </p>
+
 <p align="center">
   <img src="screenShot/listing.png" alt="Admin users list with filters" width="45%" />
   &nbsp;
@@ -31,25 +36,26 @@ There is **one login page for everyone**, and what you see after login depends o
 </p>
 
 ### Normal User
+
 <p align="center">
   <img src="screenShot/user_dashboard.png" alt="User store list with ratings" width="90%" />
 </p>
 
+---
 
+## 📌 Table of Contents
 
-##  Table of Contents
-
-- [StoreRate – Store Rating Web App](#storerate--store-rating-web-app)
+- [⭐ StoreRate – Store Rating Web App](#-storerate--store-rating-web-app)
   - [🎥 Demo Video](#-demo-video)
   - [📸 Screenshots](#-screenshots)
-    - [Login \& Signup](#login--signup)
+    - [Login](#login)
     - [Admin](#admin)
     - [Normal User](#normal-user)
-  - [Table of Contents](#table-of-contents)
+  - [📌 Table of Contents](#-table-of-contents)
   - [1. What does this app do?](#1-what-does-this-app-do)
   - [2. Who can use it? (3 Roles)](#2-who-can-use-it-3-roles)
-    - [System Administrator](#system-administrator)
-    - [Normal User](#normal-user-1)
+    - [👑 System Administrator](#-system-administrator)
+    - [🙋 Normal User](#-normal-user)
     - [🏪 Store Owner](#-store-owner)
   - [3. Tech Stack](#3-tech-stack)
   - [4. How the app works (Big Picture)](#4-how-the-app-works-big-picture)
@@ -77,7 +83,7 @@ There is **one login page for everyone**, and what you see after login depends o
   - [13. API List](#13-api-list)
   - [14. Folder Structure](#14-folder-structure)
   - [15. Design Decisions](#15-design-decisions)
-    - [👤 Author](#-author)
+  - [👤 Author](#-author)
 
 ---
 
@@ -92,7 +98,8 @@ There is **one login page for everyone**, and what you see after login depends o
 
 ## 2. Who can use it? (3 Roles)
 
-###  System Administrator
+### 👑 System Administrator
+
 | Can do | Where |
 |---|---|
 | See total users, total stores, total ratings | Dashboard |
@@ -104,7 +111,8 @@ There is **one login page for everyone**, and what you see after login depends o
 | See full user details (+ rating if store owner) | User Details page |
 | Log out | Navbar |
 
-###  Normal User
+### 🙋 Normal User
+
 | Can do | Where |
 |---|---|
 | Sign up and log in | Signup / Login page |
@@ -116,6 +124,7 @@ There is **one login page for everyone**, and what you see after login depends o
 | Log out | Navbar |
 
 ### 🏪 Store Owner
+
 | Can do | Where |
 |---|---|
 | Log in | Login page |
@@ -124,7 +133,7 @@ There is **one login page for everyone**, and what you see after login depends o
 | Update password | Password page |
 | Log out | Navbar |
 
->  Every table in the app supports **sorting** (click a column header: ↑ ascending, ↓ descending).
+> ✅ Every table in the app supports **sorting** (click a column header: ↑ ascending, ↓ descending).
 
 ---
 
@@ -187,6 +196,7 @@ ratings
 ```
 
 ### Table: `users`
+
 One table for **all roles**. The `role` column decides what a person can do.
 
 | Column | Meaning |
@@ -196,19 +206,22 @@ One table for **all roles**. The `role` column decides what a person can do.
 | `password` | stored as a **bcrypt hash**, never plain text |
 
 ### Table: `stores`
+
 | Column | Meaning |
 |---|---|
 | `owner_id` | the store owner (a user with role OWNER). **Unique** → one owner = one store |
 
 ### Table: `ratings`
+
 | Rule | Why |
 |---|---|
 | `UNIQUE (user_id, store_id)` | a user can rate a store **only once** (then they modify it) |
-| `CHECK (rating BETWEEN 1 AND 5)` | database itself blocks wrong ratings |
+| `CHECK (rating BETWEEN 1 AND 5)` | the database itself blocks wrong ratings |
 | `ON DELETE CASCADE` | if a user or store is deleted, their ratings are deleted too |
 
-###  Why is there no "average rating" column?
-The average is **calculated live** with `AVG(rating)`. If we stored it, we would have to update it every time someone rates, and it could become wrong. Calculating is always correct.
+### Why is there no "average rating" column?
+
+The average is **calculated live** with `AVG(rating)`. If we stored it, we would have to update it every time someone rates, and it could become wrong. Calculating it is always correct.
 
 ---
 
@@ -241,6 +254,7 @@ Request → Route → Middleware → Controller → Model → MySQL
 | `scripts/seeds.js` | adds a default admin + sample data |
 
 ### Safety in the backend
+
 - **SQL injection protection** → all values use `?` placeholders.
 - **Safe sorting** → only allowed column names can be used in `ORDER BY`.
 - **Role check on every protected API** → even if someone skips the frontend, the API returns `403`.
@@ -293,7 +307,7 @@ Request → Route → Middleware → Controller → Model → MySQL
 | USER | `/stores` |
 | OWNER | `/owner` |
 
-**Logout** → React deletes the token. (JWT has no server session, so nothing to delete on the backend.)
+**Logout** → React deletes the token. (JWT has no server session, so there is nothing to delete on the backend.)
 
 **Page refresh** → React calls `/api/auth/me` to check the saved token is still valid, so you stay logged in.
 
@@ -307,6 +321,7 @@ Request → Route → Middleware → Controller → Model → MySQL
 | User **already** rated the store | **Update rating** | `PUT /api/stores/:id/rating` |
 
 **Rating is protected in 3 places:**
+
 1. Frontend → you can only pick 1 to 5 stars
 2. Backend → `validateRating` rejects anything else
 3. Database → `CHECK (rating BETWEEN 1 AND 5)` + `UNIQUE (user_id, store_id)`
@@ -334,30 +349,37 @@ These rules are checked on **both frontend and backend**.
 ## 11. How to Run the Project
 
 ### What you need
+
 - Node.js 18 or newer
 - MySQL 8.0.16 or newer
 
 ### Step 1 — Clone
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/store-rating-app.git
+git clone https://github.com/Arvind-Vishwa/store-rating-app.git
 cd store-rating-app
 ```
 
 ### Step 2 — Create the database
+
 ```bash
 mysql -u root -p
 ```
+
 ```sql
 source Backend/db/schema.sql;
 exit;
 ```
 
 ### Step 3 — Start the backend
+
 ```bash
 cd Backend
 npm install
 ```
+
 Create a file called `.env` inside `Backend`:
+
 ```env
 PORT=5000
 DB_HOST=localhost
@@ -367,36 +389,46 @@ DB_PASSWORD=your_mysql_password
 DB_NAME=store_rating
 JWT_SECRET=any_long_random_text
 ```
+
 Add sample data, then start:
+
 ```bash
 npm run seed
 npm run dev
 ```
-You should see `MySQL connected` and `Server running on http://localhost:5000`
+
+✅ You should see `MySQL connected` and `Server running on http://localhost:5000`
 
 ### Step 4 — Start the frontend (new terminal)
+
 ```bash
 cd frontend
 npm install
 ```
+
 Create a file called `.env` inside `frontend`:
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
+
 Start:
+
 ```bash
 npm run dev
 ```
- Open **http://localhost:5173**
+
+✅ Open **http://localhost:5173**
 
 ### Common problems
+
 | Problem | Fix |
 |---|---|
 | `Access denied for user 'root'` | wrong `DB_PASSWORD` in `Backend/.env` |
 | `Unknown database 'store_rating'` | run `schema.sql` again (Step 2) |
 | `sha256_password ... RSA public key` | `allowPublicKeyRetrieval: true` is set in `db.js` for local MySQL 8.4 |
 | Login says "Invalid email or password" | run `npm run seed` from the `Backend` folder |
-| Frontend can't reach backend | backend not running, or restart frontend after editing `.env` |
+| Frontend can't reach backend | backend not running, or restart the frontend after editing `.env` |
 
 ---
 
@@ -434,6 +466,7 @@ Created by `npm run seed`:
 | GET | `/api/owner/dashboard` | Owner | average rating + raters list |
 
 **Filter & sort example:**
+
 ```
 GET /api/admin/users?role=OWNER&name=amit&sortBy=email&order=desc
 ```
@@ -469,28 +502,31 @@ rating_store/
 │       │   └── generateToken.js
 │       └── server.js             ← starts the app
 │
-└── frontend/
-    └── src/
-        ├── api/axios.js
-        ├── context/AuthContext.jsx
-        ├── components/
-        │   ├── Navbar.jsx
-        │   ├── Layout.jsx
-        │   ├── ProtectedRoute.jsx
-        │   ├── DataTable.jsx
-        │   ├── FilterBar.jsx
-        │   ├── StarRating.jsx
-        │   ├── RatingCell.jsx
-        │   └── RatingBadge.jsx
-        ├── pages/
-        │   ├── auth/      → Login, Signup
-        │   ├── admin/     → Dashboard, Users, Stores, Add User, Add Store, User Details
-        │   ├── user/      → Store list with rating
-        │   ├── owner/     → Owner dashboard
-        │   └── common/    → Update password
-        ├── utils/         → validate, roleHome, format
-        ├── App.jsx        → all routes
-        └── main.jsx
+├── frontend/
+│   └── src/
+│       ├── api/axios.js
+│       ├── context/AuthContext.jsx
+│       ├── components/
+│       │   ├── Navbar.jsx
+│       │   ├── Layout.jsx
+│       │   ├── ProtectedRoute.jsx
+│       │   ├── DataTable.jsx
+│       │   ├── FilterBar.jsx
+│       │   ├── StarRating.jsx
+│       │   ├── RatingCell.jsx
+│       │   └── RatingBadge.jsx
+│       ├── pages/
+│       │   ├── auth/      → Login, Signup
+│       │   ├── admin/     → Dashboard, Users, Stores, Add User, Add Store, User Details
+│       │   ├── user/      → Store list with rating
+│       │   ├── owner/     → Owner dashboard
+│       │   └── common/    → Update password
+│       ├── utils/         → validate, roleHome, format
+│       ├── App.jsx        → all routes
+│       └── main.jsx
+│
+├── screenShot/            ← images used in this README
+└── README.md
 ```
 
 ---
@@ -511,5 +547,6 @@ rating_store/
 
 ---
 
-### 👤 Author
-**Your Name** — [GitHub](https://github.com/Arvind-Vishwa)
+## 👤 Author
+
+**Arvind Vishwa** — [GitHub](https://github.com/Arvind-Vishwa)
