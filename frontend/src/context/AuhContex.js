@@ -7,7 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // When the app opens: check if a saved token is still valid
+  //  check if a saved token is still valid
   useEffect(() => {
     const checkLogin = async () => {
       const token = localStorage.getItem("token");
