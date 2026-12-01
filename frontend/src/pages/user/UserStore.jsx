@@ -4,6 +4,7 @@ import DataTable from "../../components/DataTable";
 import FilterBar from "../../components/FilterBar";
 import RatingCell from "../../components/RatingCell";
 import { formatRating } from "../../utils/Format";
+import RatingBadge from "../../components/RatingBadge";
 
 function UserStores() {
   const [stores, setStores] = useState([]);

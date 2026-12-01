@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../../api/axios";
 import { formatRating } from "../../utils/Format";
+import RatingBadge from "../../components/RatingBadge";
 
 function UserDetails() {
   const { id } = useParams(); // id from URL: /admin/users/5
