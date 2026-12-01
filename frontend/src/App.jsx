@@ -1,35 +1,36 @@
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+import Login from "./pages/auth/Login";
+import Signup from "./pages/auth/Signup";
 
-function App() {
-  const { user, loading, login, logout } = useAuth();
-
-  if (loading) return <p className="container">Loading...</p>;
-
+// Temporary page to test redirect after login
+function TempHome({ title }) {
+  const { user, logout } = useAuth();
   return (
     <div className="container">
       <div className="card">
-        <h1 className="page-title">Auth Context Test</h1>
-
-        {user ? (
-          <>
-            <p>Logged in as: <b>{user.name}</b> ({user.role})</p>
-            <br />
-            <button className="btn btn-danger" onClick={logout}>Logout</button>
-          </>
-        ) : (
-          <>
-            <p className="text-muted">Not logged in</p>
-            <br />
-            <button
-              className="btn btn-primary"
-              onClick={() => login("admin@storerating.com", "Admin@123")}
-            >
-              Test login as Admin
-            </button>
-          </>
-        )}
+        <h1 className="page-title">{title}</h1>
+        <p>Welcome, {user?.name} ({user?.role})</p>
+        <br />
+        <button className="btn btn-danger" onClick={logout}>Logout</button>
       </div>
     </div>
+  );
+}
+
+function App() {
+  const { loading } = useAuth();
+  if (loading) return <p className="container">Loading...</p>;
+
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/admin" element={<TempHome title="Admin Page" />} />
+      <Route path="/stores" element={<TempHome title="User Store List" />} />
+      <Route path="/owner" element={<TempHome title="Owner Dashboard" />} />
+      <Route path="*" element={<Navigate to="/login" />} />
+    </Routes>
   );
 }
 
