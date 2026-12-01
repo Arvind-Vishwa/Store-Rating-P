@@ -2,11 +2,11 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import { getHomePath } from "./utils/roleHome";
 
-import ProtectedRoute from "./components/ProtectedRoute";
+import ProtectedRoute from "./components/protectedRoute";
 import Layout from "./components/Layout";
 
 import Login from "./pages/auth/Login";
-import Signup from "./pages/auth/Signup";
+import Signup from "./pages/auth/SignUp";
 
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import UserList from "./pages/admin/UserList";
