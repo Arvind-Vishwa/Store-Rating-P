@@ -7,7 +7,7 @@ import { formatRating } from "../../utils/Format";
 function OwnerDashboard() {
   const [data, setData] = useState(null);
   const [sortBy, setSortBy] = useState("date");
-  const [order, setOrder] = useState("desc"); // newest ratings first
+  const [order, setOrder] = useState("desc"); 
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -72,7 +72,7 @@ function OwnerDashboard() {
       <div className="stats">
         <div className="stat-card">
           <h3>Average Rating</h3>
-          <p>{formatRating(data.averageRating)}</p>
+          <p>{data.averageRating ? Number(data.averageRating).toFixed(1) : "–"}</p>
           <StarRating value={Math.round(data.averageRating || 0)} readOnly />
         </div>
         <div className="stat-card">

@@ -10,7 +10,7 @@ import {
   hasNoErrors,
 } from "../../utils/validate";
 
-function Signup() {
+function SignUp() {
   const { user, signup } = useAuth();
   const navigate = useNavigate();
 
@@ -125,4 +125,4 @@ function Signup() {
   );
 }
 
-export default Signup;
+export default SignUp;

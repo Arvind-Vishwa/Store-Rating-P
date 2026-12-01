@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { getHomePath } from "../utils/roleHome";
 
 // roles = which roles can open these pages. No roles = any logged-in user.
-function ProtectedRoute({ roles }) {
+function protectedRoute({ roles }) {
   const { user } = useAuth();
 
   // Not logged in → go to login
@@ -20,4 +20,4 @@ function ProtectedRoute({ roles }) {
   return <Outlet />;
 }
 
-export default ProtectedRoute;
+export default protectedRoute;

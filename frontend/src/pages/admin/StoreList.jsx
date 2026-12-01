@@ -4,6 +4,7 @@ import api from "../../api/axios";
 import DataTable from "../../components/DataTable";
 import FilterBar from "../../components/FilterBar";
 import { formatRating } from "../../utils/Format";
+import RatingBadge from "../../components/RatingBadge";
 
 function StoreList() {
   const [stores, setStores] = useState([]);
@@ -41,10 +42,13 @@ function StoreList() {
     { key: "email", label: "Email", sortable: true },
     { key: "address", label: "Address", sortable: true },
     {
-      key: "rating",
-      label: "Rating",
-      sortable: true,
-      render: (store) => formatRating(store.rating),
+      
+        key: "rating",
+        label: "Rating",
+        sortable: true,
+        align: "center",
+        render: (store) => <RatingBadge value={store.rating} />,
+      
     },
     {
       key: "owner_name",

@@ -15,7 +15,7 @@ import UserDetails from "./pages/admin/UserDetails";
 import StoreList from "./pages/admin/StoreList";
 import AddStore from "./pages/admin/AddStore";
 
-import UserStores from "./pages/user/UserStores";
+import UserStores from "./pages/user/UserStore";
 import OwnerDashboard from "./pages/owner/OwnerDashboard";
 import UpdatePassword from "./pages/common/UpdatePassword";
 

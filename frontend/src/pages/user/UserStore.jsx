@@ -58,17 +58,21 @@ function UserStores() {
       label: "Overall Rating",
       sortable: true,
       sortKey: "rating",
-      render: (store) => formatRating(store.overall_rating),
+      align: "center",
+      render: (store) => <RatingBadge value={store.overall_rating} />,
     },
     {
       key: "my_rating",
       label: "Your Rating",
-      render: (store) =>
-        store.my_rating ? `${store.my_rating} ★` : <span className="text-muted">Not rated</span>,
+      align: "center",
+      render: (store) => (
+        <RatingBadge value={store.my_rating} mine emptyText="Not rated" />
+      ),
     },
     {
       key: "rate",
       label: "Rate this store",
+      align: "center",
       render: (store) => <RatingCell store={store} onSaved={handleRatingSaved} />,
     },
   ];

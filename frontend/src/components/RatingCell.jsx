@@ -35,15 +35,15 @@ function RatingCell({ store, onSaved }) {
   };
 
   return (
-    <div>
+    <div className="rating-cell">
       <StarRating value={value} onChange={setValue} />
+      {value === 0 && <span className="hint">Tap a star to rate</span>}
       <button
         className="btn btn-primary btn-small"
         onClick={handleSave}
         disabled={saving || !changed || value === 0}
-        style={{ marginTop: 6 }}
       >
-        {saving ? "Saving..." : hasRated ? "Modify rating" : "Submit rating"}
+        {saving ? "Saving..." : hasRated ? "Update rating" : "Submit rating"}
       </button>
       {error && <p className="error-text">{error}</p>}
     </div>

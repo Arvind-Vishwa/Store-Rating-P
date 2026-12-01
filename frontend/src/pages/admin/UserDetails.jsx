@@ -38,7 +38,7 @@ function UserDetails() {
           {user.role === "OWNER" && (
             <>
               <tr><th>Store</th><td>{user.store_name || "No store linked yet"}</td></tr>
-              <tr><th>Rating</th><td>{formatRating(user.rating)}</td></tr>
+              <tr><th>Rating</th><td><RatingBadge value={user.rating} /></td></tr>
             </>
           )}
         </tbody>

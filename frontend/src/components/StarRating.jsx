@@ -1,13 +1,17 @@
-// value = current rating (0 if none), onChange(newValue) when a star is clicked
+import { useState } from "react";
+
 function StarRating({ value = 0, onChange, readOnly = false }) {
+  const [hover, setHover] = useState(0);
+
   return (
-    <div className="stars">
+    <div className={`stars ${readOnly ? "readonly" : ""}`} onMouseLeave={() => setHover(0)}>
       {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
           type="button"
-          className={star <= value ? "active" : ""}
+          className={star <= (hover || value) ? "active" : ""}
           onClick={() => !readOnly && onChange(star)}
+          onMouseEnter={() => !readOnly && setHover(star)}
           disabled={readOnly}
           title={`${star} star${star > 1 ? "s" : ""}`}
         >
